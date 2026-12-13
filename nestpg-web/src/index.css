@@ -745,10 +745,11 @@ main {
   min-height: 560px;
   border: 1px solid var(--line);
   background-color: var(--brand-white);
-  background-image: url('./assets/bangalore.avif');
+  /* background-image: url("./assets/Bangalore Skyline Home Banner.png"); */
+  background-image: url("./assets/Bangalore Skyline with Metro Viaduct.png");
   background-size: contain;
   background-repeat: no-repeat;
-  background-position: center bottom;
+  background-position: center center;
 }
 
 .home-page .home-wrap {
@@ -6334,9 +6335,52 @@ th, td { border-color: var(--divider); }
 }
 .home-page .hero-photo-wrap { isolation: isolate; }
 .home-page .hero-photo {
+  min-height: 640px;
   border: 0;
   background-color: transparent;
-  mix-blend-mode: multiply;
+  background-size: 132% auto;
+  background-position: center center;
+  mix-blend-mode: normal;
+}
+.home-page .hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  border: 1px solid color-mix(in srgb, var(--divider) 72%, white);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--brand-white) 94%, white);
+  box-shadow: 0 20px 44px rgb(6 38 91 / 8%);
+}
+.home-page .hero-highlight-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 18px;
+}
+.home-page .hero-highlight-item + .hero-highlight-item {
+  border-left: 1px solid color-mix(in srgb, var(--divider) 72%, white);
+}
+.home-page .hero-highlight-icon {
+  color: var(--brand-action);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-page .hero-highlight-item h3 {
+  margin: 0;
+  color: var(--brand-navy);
+  font-size: .99rem;
+  line-height: 1.2;
+}
+.home-page .hero-highlight-item p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.35;
 }
 .home-page .glass-search {
   margin-top: 32px;
@@ -6359,6 +6403,19 @@ th, td { border-color: var(--divider); }
 .home-page .search-btn:hover { background: var(--brand-navy); }
 
 @media (max-width: 1080px) {
+  .home-page .hero-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .home-page .hero-highlight-item {
+    border-left: 0;
+  }
+  .home-page .hero-highlight-item:nth-child(odd) {
+    border-right: 1px solid color-mix(in srgb, var(--divider) 72%, white);
+  }
+  .home-page .hero-highlight-item:nth-child(n + 3) {
+    border-top: 1px solid color-mix(in srgb, var(--divider) 72%, white);
+  }
 }
 @media (max-width: 760px) {
   .home-page .area-card,
@@ -6382,6 +6439,20 @@ th, td { border-color: var(--divider); }
   .home-page .hero-copy { padding-top: 24px; }
   .home-page .hero-grid h1 { max-width: 13ch; font-size: clamp(2.5rem, 9vw, 3.25rem); }
   .home-page .hero-copy > .hero-anim-subtext { font-size: 1rem; }
-  .home-page .hero-photo { mix-blend-mode: normal; }
+  .home-page .hero-photo { min-height: 360px; background-size: 118% auto; background-position: center center; }
   .home-page .glass-search { margin-top: 22px; background: transparent; box-shadow: none; }
+  .home-page .hero-highlights {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .home-page .hero-highlight-item {
+    padding: 10px 6px;
+  }
+  .home-page .hero-highlight-item + .hero-highlight-item {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--divider) 72%, white);
+  }
 }

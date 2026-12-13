@@ -133,6 +133,12 @@ export function HomePage() {
     { label: 'CCTV security', icon: Camera },
     { label: 'Parking', icon: Car },
   ]
+  const heroHighlights = [
+    { title: 'Verified PGs', subtitle: 'Genuine listings only', icon: ShieldCheck },
+    { title: 'Real Photos', subtitle: "See what you'll get", icon: Camera },
+    { title: 'Transparent Pricing', subtitle: 'No hidden charges', icon: Wallet },
+    { title: 'Quick Support', subtitle: "We're here to help", icon: MessageCircle },
+  ]
 
   return (
     <div className="home-page">
@@ -194,6 +200,20 @@ export function HomePage() {
           <div className="hero-photo-wrap">
             <div className="hero-photo" aria-hidden="true" />
           </div>
+        </div>
+
+        <div className="app-wrap home-wrap hero-highlights" aria-label="Home hero highlights">
+          {heroHighlights.map(({ title, subtitle, icon: Icon }) => (
+            <article key={title} className="hero-highlight-item">
+              <span className="hero-highlight-icon" aria-hidden="true">
+                <Icon size={28} />
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{subtitle}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
